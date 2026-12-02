@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرحباً بك في السعودية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #165b3b;
+      --green-mid: #237850;
+      --green-soft: #e7f2ec;
+      --green-card: #f2f8f5;
+      --border-soft: #d7e7df;
+      --text-main: #183226;
+      --text-muted: #496658;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(160deg, #eef6f1 0%, #f9fcfa 55%, #e3f0e8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(22, 91, 59, 0.14);
+      border: 1px solid var(--border-soft);
+      align-self: flex-start;
+    }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #165b3b 0%, #247d53 65%, #37996a 100%);
+      color: var(--white);
+      padding: 20px 18px 24px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -35px;
+      bottom: -45px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .globe-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .globe-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.05);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 14px;
+      background: #f6fbf8;
+      border-bottom: 1px solid var(--border-soft);
+      scrollbar-width: none;
+    }
+
+    .lang-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lang-chip {
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .lang-chip.active {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .content {
+      padding: 18px 14px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .phrase-card {
+      background: var(--green-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .phrase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(22, 91, 59, 0.08);
+    }
+
+    .phrase-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .arabic-phrase {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .trans-phrase {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+      min-height: 2.1em;
+      display: flex;
+      align-items: center;
+    }
+
+    .speak-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green-dark);
+      color: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--green-mid);
+      transform: scale(1.06);
+    }
+
+    .speak-btn.playing {
+      background: #0f9d58;
+      animation: pulse 0.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .culture-box {
+      margin-top: 16px;
+      background: var(--green-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .bulb {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+      padding-inline-end: 10px;
+      border-inline-end: 2px solid rgba(22, 91, 59, 0.22);
+    }
+
+    .culture-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .culture-text {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <h1 class="hero-title">مرحباً بك في السعودية</h1>
+        <button class="globe-btn" id="cycleLangBtn" type="button" title="تغيير اللغة" aria-label="تغيير اللغة">🌐</button>
+      </div>
+    </header>
+
+    <nav class="lang-bar" id="langBar" aria-label="اختيار اللغة">
+      <button class="lang-chip active" data-lang="English" type="button">English</button>
+      <button class="lang-chip" data-lang="Urdu" type="button">Urdu</button>
+      <button class="lang-chip" data-lang="Hindi" type="button">Hindi</button>
+      <button class="lang-chip" data-lang="Bengali" type="button">Bengali</button>
+      <button class="lang-chip" data-lang="Tagalog" type="button">Tagalog</button>
+    </nav>
+
+    <section class="content">
+      <h2 class="section-heading">عبارات التحية والتواصل اليومي</h2>
+      <div class="grid" id="phrasesGrid"></div>
+
+      <aside class="culture-box">
+        <div class="bulb" aria-hidden="true">💡</div>
+        <div>
+          <div class="culture-title">معلومة ثقافية</div>
+          <p class="culture-text" id="cultureText">
+            عبارة «السلام عليكم» هي التحية الأكثر شيوعاً في المجتمع السعودي، والرد المعتاد عليها هو «وعليكم السلام».
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const languages = ["English", "Urdu", "Hindi", "Bengali", "Tagalog"];
+    let currentLangIndex = 0;
+
+    const phrases = [
+      {
+        ar: "السلام عليكم",
+        icon: "🤝",
+        translations: {
+          English: "Peace be upon you",
+          Urdu: "آپ پر سلامتی ہو",
+          Hindi: "आप पर शांति हो",
+          Bengali: "আপনার ওপর শান্তি বর্ষিত হোক",
+          Tagalog: "Sumainyo ang kapayapaan"
+        }
+      },
+      {
+        ar: "وعليكم السلام",
+        icon: "🙌",
+        translations: {
+          English: "And upon you be peace",
+          Urdu: "اور آپ پر بھی سلامتی ہو",
+          Hindi: "और आप पर भी शांति हो",
+          Bengali: "এবং আপনার ওপরেও শান্তি",
+          Tagalog: "At sumainyo rin ang kapayapaan"
+        }
+      },
+      {
+        ar: "كيف حالك؟",
+        icon: "💬",
+        translations: {
+          English: "How are you?",
+          Urdu: "آپ کیسے ہیں؟",
+          Hindi: "आप कैसे हैं?",
+          Bengali: "আপনি কেমন আছেন?",
+          Tagalog: "Kumusta ka?"
+        }
+      },
+      {
+        ar: "من فضلك",
+        icon: "✋",
+        translations: {
+          English: "Please",
+          Urdu: "براہ کرم",
+          Hindi: "कृपया",
+          Bengali: "অনুগ্রহ করে",
+          Tagalog: "Pakiusap"
+        }
+      },
+      {
+        ar: "شكراً",
+        icon: "💚",
+        translations: {
+          English: "Thank you",
+          Urdu: "شکریہ",
+          Hindi: "धन्यवाद",
+          Bengali: "ধন্যবাদ",
+          Tagalog: "Salamat"
+        }
+      },
+      {
+        ar: "مع السلامة",
+        icon: "👋",
+        translations: {
+          English: "Goodbye",
+          Urdu: "اللہ حافظ",
+          Hindi: "अलविदा",
+          Bengali: "বিদায়",
+          Tagalog: "Paalam"
+        }
+      }
+    ];
+
+    const cultureNotes = {
+      English: "“As-salamu alaykum” is the most common greeting in Saudi society, and the usual reply is “Wa alaykum as-salam.”",
+      Urdu: "سعودی معاشرے میں «السلام علیکم» سب سے عام سلام ہے اور اس کا عام جواب «وعلیکم السلام» ہے۔",
+      Hindi: "सऊदी समाज में «अस्सलामु अलैकुम» सबसे आम अभिवादन है और इसका सामान्य उत्तर «वालेकुम अस्सलाम» है।",
+      Bengali: "সৌদি সমাজে «আসসালামু আলাইকুম» সবচেয়ে প্র���লিত সম্ভাষণ এবং এর স্বাভাবিক উত্তর হলো «ওয়ালাইকুম আসসালাম»।",
+      Tagalog: "Ang “As-salamu alaykum” ang pinakakaraniwang pagbati sa lipunang Saudi, at ang karaniwang sagot ay “Wa alaykum as-salam.”"
+    };
+
+    const gridEl = document.getElementById("phrasesGrid");
+    const langBarEl = document.getElementById("langBar");
+    const cycleLangBtn = document.getElementById("cycleLangBtn");
+    const cultureTextEl = document.getElementById("cultureText");
+
+    function speakArabic(text, btn) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.92;
+
+      document.querySelectorAll(".speak-btn").forEach((b) => b.classList.remove("playing"));
+      btn.classList.add("playing");
+
+      utterance.onend = () => btn.classList.remove("playing");
+      utterance.onerror = () => btn.classList.remove("playing");
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function render() {
+      const activeLang = languages[currentLangIndex];
+
+      langBarEl.querySelectorAll(".lang-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.lang === activeLang);
+      });
+
+      gridEl.innerHTML = "";
+      phrases.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "phrase-card";
+
+        const iconDiv = document.createElement("div");
+        iconDiv.className = "phrase-icon";
+        iconDiv.textContent = item.icon;
+
+        const arDiv = document.createElement("div");
+        arDiv.className = "arabic-phrase";
+        arDiv.textContent = item.ar;
+
+        const trDiv = document.createElement("div");
+        trDiv.className = "trans-phrase";
+        trDiv.textContent = item.translations[activeLang] || item.translations.English;
+
+        const speakBtn = document.createElement("button");
+        speakBtn.className = "speak-btn";
+        speakBtn.type = "button";
+        speakBtn.title = "استمع للنطق";
+        speakBtn.setAttribute("aria-label", `استمع إلى ${item.ar}`);
+        speakBtn.textContent = "🔊";
+        speakBtn.addEventListener("click", () => speakArabic(item.ar, speakBtn));
+
+        card.append(iconDiv, arDiv, trDiv, speakBtn);
+        gridEl.appendChild(card);
+      });
+
+      cultureTextEl.textContent = cultureNotes[activeLang] || cultureNotes.English;
+    }
+
+    langBarEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".lang-chip");
+      if (!chip) return;
+      const idx = languages.indexOf(chip.dataset.lang);
+      if (idx !== -1) {
+        currentLangIndex = idx;
+        render();
+      }
+    });
+
+    cycleLangBtn.addEventListener("click", () => {
+      currentLangIndex = (currentLangIndex + 1) % languages.length;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
